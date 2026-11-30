@@ -1,11 +1,15 @@
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class User implements Runnable {
 
     private String userName;
     private TicketPool ticketPool;
+    private AtomicInteger successfulBookings;
 
-    public User(String userName, TicketPool ticketPool) {
+    public User(String userName, TicketPool ticketPool, AtomicInteger successfulBookings) {
         this.userName = userName;
         this.ticketPool = ticketPool;
+        this.successfulBookings = successfulBookings;
     }
 
     public String getUserName() {
@@ -16,7 +20,10 @@ public class User implements Runnable {
 
     @Override
     public void run() {
-        ticketPool.bookTicket(userName);
+        boolean success = ticketPool.bookTicket(userName);
+        if (success) {
+            successfulBookings.incrementAndGet();
+        }
     }
 
 }

@@ -16,13 +16,13 @@ public class TicketPool {
             return false;
         } else {
             try {
-                Thread.sleep(500);
+                Thread.sleep(10);
             }  catch (InterruptedException e) {
                 e.printStackTrace();
             }
 
             availableTickets--;
-            System.out.println(userName + " köpte en biljett! Kvar: " + availableTickets);
+            System.out.println(userName + " bought a ticket! Remaining: " + availableTickets);
             return true;
         }
     }
