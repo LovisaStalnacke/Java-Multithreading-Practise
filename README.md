@@ -21,22 +21,15 @@ The goal is to demonstrate:
 
 ## How to Run
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com
-   cd Java-Multithreading-Practise
+### Using IntelliJ IDEA
+1. Open **IntelliJ IDEA**.
+2. Go to `File > New > Project from Version Control`.
+3. Paste the repository URL:
+   ```text
+   https://github.com/LovisaStalnacke/Java-Multithreading-Practise
    ```
-
-2. **Compile the Java files:**
-   *(Adjust the path if your files are inside a `src` folder)*
-   ```bash
-   javac Main.java TicketPool.java User.java
-   ```
-
-3. **Run the application:**
-   ```bash
-   java Main
-   ```
+4. Click **Clone**.
+5. Open `Main.java` and click the green **Run** button (or press `Shift + F10`).
 
 ## Key Takeaways & What I Learned
 
