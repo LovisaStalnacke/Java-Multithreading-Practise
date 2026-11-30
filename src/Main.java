@@ -30,11 +30,5 @@ public class Main {
         System.out.println("Initial tickets: " + initialTickets);
         System.out.println("Total tickets sold: " + successfulBookings.get());
         System.out.println("Remaining tickets: " + ticketPool.getAvailableTickets());
-
-
     }
-
-
-
-
 }

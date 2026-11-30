@@ -20,7 +20,6 @@ public class TicketPool {
             }  catch (InterruptedException e) {
                 e.printStackTrace();
             }
-
             availableTickets--;
             System.out.println(userName + " bought a ticket! Remaining: " + availableTickets);
             return true;

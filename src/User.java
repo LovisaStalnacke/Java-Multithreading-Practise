@@ -25,5 +25,4 @@ public class User implements Runnable {
             successfulBookings.incrementAndGet();
         }
     }
-
 }
