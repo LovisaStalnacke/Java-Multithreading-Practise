@@ -10,7 +10,7 @@ public class TicketPool {
         return availableTickets;
     }
 
-    public boolean bookTicket(String userName){
+    public synchronized boolean bookTicket(String userName){
 
         if (availableTickets <= 0){
             return false;
