@@ -15,7 +15,7 @@ The goal is to demonstrate:
 
 ## Project Roadmap
 - [x] Basic setup with a `TicketPool` and `User` threads
-- [ ] Simulate race conditions (allowing overselling)
+- [x] Simulate race conditions (allowing overselling)
 - [ ] Fix the bug using `synchronized`
 - [ ] Explore `ExecutorService` (Thread Pools) and `AtomicInteger`
 
