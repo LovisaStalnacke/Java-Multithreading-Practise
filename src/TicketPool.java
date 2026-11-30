@@ -1,32 +1,39 @@
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class TicketPool {
 
-    private int availableTickets;
+    private AtomicInteger availableTickets;
 
-    public TicketPool(int availableTickets) {
-        this.availableTickets = availableTickets;
+    public TicketPool(int initialTickets) {
+        this.availableTickets = new AtomicInteger(initialTickets);
     }
 
     public int getAvailableTickets() {
-        return availableTickets;
+        return availableTickets.get();
     }
 
-    public synchronized boolean bookTicket(String userName){
+    public boolean bookTicket(String userName){
 
-        if (availableTickets <= 0){
-            return false;
-        } else {
-            try {
-                Thread.sleep(10);
-            }  catch (InterruptedException e) {
-                e.printStackTrace();
+        while(true){
+            int current = availableTickets.get();
+
+            if(current <= 0){
+                return false;
             }
-            availableTickets--;
-            System.out.println(userName + " bought a ticket! Remaining: " + availableTickets);
-            return true;
+
+            int next = current - 1;
+
+            if (availableTickets.compareAndSet(current, next)) {
+
+                try {
+                    Thread.sleep(10);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+
+                System.out.println(userName + " bought a ticket! Remaining: " + next);
+                return true;
+            }
         }
     }
-
-
-
-
 }
