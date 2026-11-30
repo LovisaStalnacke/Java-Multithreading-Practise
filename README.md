@@ -17,7 +17,30 @@ The goal is to demonstrate:
 - [x] Basic setup with a `TicketPool` and `User` threads
 - [x] Simulate race conditions (allowing overselling)
 - [x] Fix the bug using `synchronized`
-- [ ] Explore `ExecutorService` (Thread Pools) and `AtomicInteger`
+- [x] Explore `ExecutorService` (Thread Pools) and `AtomicInteger`
 
 ## How to Run
-*(Instructions will be added once the main application is built.)*
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com
+   cd Java-Multithreading-Practise
+   ```
+
+2. **Compile the Java files:**
+   *(Adjust the path if your files are inside a `src` folder)*
+   ```bash
+   javac Main.java TicketPool.java User.java
+   ```
+
+3. **Run the application:**
+   ```bash
+   java Main
+   ```
+
+## Key Takeaways & What I Learned
+
+* **Race Conditions:** Saw how multiple threads updating shared data at the same time leads to overselling if the code isn't protected.
+* **Synchronization (`synchronized`):** Learned how to use locks to make sure only one thread can access the ticket pool at a time.
+* **Atomic Variables (`AtomicInteger`):** Used `compareAndSet` to safely update ticket counts without needing traditional locks.
+* **Thread Pools (`ExecutorService`):** Managed 500 users using a pool of 20 reusable threads instead of creating 500 separate threads manually.
